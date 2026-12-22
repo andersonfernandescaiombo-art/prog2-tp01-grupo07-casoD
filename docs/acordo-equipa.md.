@@ -1,0 +1,67 @@
+# Acordo da Equipa — Grupo 07 (Caso D: Liga Lusíada de Andebol)
+
+*Disciplina:* Programação II (2.º ano, 1.º semestre) — ISPLB  
+*Ano lectivo:* 2026/2027  
+*Repositório:* prog2-tp01-grupo07-casoD  
+*Data:* Dezembro de 2026  
+
+---
+
+## 1. Membros e distribuição de módulos
+
+Como o grupo tem 3 estudantes, o responsável pelo M3 fica também com a classificação, e o menu (Program.cs) é construído pelos três (cada membro escreve as opções que utilizam o seu módulo).
+
+| Membro | Responsabilidade / Módulo | Classes, excepções e métodos principais |
+| :--- | :--- | :--- |
+| *Anderson Caiombo* | M1 — Pessoas | Pessoa (Nome, Idade, Funcao(), ToString()), Atleta (NumeroCamisola 1–99, Posicao), Arbitro (Categoria: Regional/Nacional), e método CarregarDadosDeTeste() |
+| *Félix Kulembe* | M2 — Equipas | Equipa (Nome, máximo 12 membros, Pontos, Marcados, Sofridos, AdicionarMembro(...), RegistarResultado(...)), EquipaCompletaException, AtletaDuplicadoException |
+| *Carlos Teles* | M3 — Confrontos + Classificação | Jogo (EquipaCasa, EquipaVisitante, Arbitro, golos 0–60 de cada equipa), ResultadoInvalidoException, actualização de pontos/marcados/sofridos e ordenação da classificação |
+| *Todos (Anderson, Félix e Carlos)* | M4 — Gestão e menu (dividido) | Liga (listas de equipas, árbitros e jogos), CompeticaoException (classe base das excepções), e Program.cs com menu principal e try/catch |
+
+---
+
+## 2. Contrato de classes, métodos e assinaturas (acordo prévio)
+
+Para podermos trabalhar em paralelo sem esperar uns pelos outros, combinamos os seguintes nomes e assinaturas base (em PascalCase e sem acentos no código):
+
+### Modelos/Pessoa.cs
+- Propriedades: string Nome, int Idade.
+- Método virtual: public virtual string Funcao() (sobreposto em Atleta e Arbitro).
+- Método sobrescrito: public override string ToString().
+
+### Modelos/Atleta.cs : Pessoa
+- Propriedades: int NumeroCamisola (1 a 99), string Posicao.
+- Sobrepõe Funcao().
+
+### Modelos/Arbitro.cs : Pessoa
+- Propriedade: string Categoria ("Regional" ou "Nacional").
+- Sobrepõe Funcao().
+
+### Modelos/Equipa.cs
+- Propriedades: string Nome, int Pontos, int Marcados, int Sofridos, lista/coleção de atletas (máx. 12).
+- Métodos principais:
+  - public void AdicionarMembro(Atleta atleta) — lança AtletaDuplicadoException se o número já existir na equipa ou EquipaCompletaException se já tiver 12 atletas.
+  - public void RegistarResultado(int golosMarcados, int golosSofridos) — actualiza Marcados, Sofridos e Pontos (vitória = 3, empate = 1, derrota = 0).
+
+### Modelos/Jogo.cs
+- Propriedades: Equipa EquipaCasa, Equipa EquipaVisitante, Arbitro Arbitro, int GolosCasa, int GolosVisitante (cada resultado entre 0 e 60, e equipas diferentes).
+- Validação: lança ResultadoInvalidoException se os valores estiverem fora de 0–60 ou se forem inválidos.
+
+### Excecoes/
+- CompeticaoException : Exception (classe base das excepções do domínio).
+- EquipaCompletaException : CompeticaoException.
+- AtletaDuplicadoException : CompeticaoException.
+- ResultadoInvalidoException : CompeticaoException.
+
+### Servicos/Liga.cs
+- Listas de equipas, árbitros e jogos, mais métodos para registar equipa, inscrever atleta, registar árbitro, registar jogo, obter/mostrar classificação ordenada por pontos (maior para o menor) e CarregarDadosDeTeste() (pelo menos 3 equipas com 2 atletas cada, 1 árbitro e 1 jogo).
+
+---
+
+## 3. Regras de convivência e qualidade de código
+
+1. *Comunicação antes de alterar código alheio:* ninguém altera ficheiros ou assinaturas de outro membro sem avisar e combinar antes.
+2. *Sem Console.WriteLine em Modelos/:* as classes de domínio e excepções não escrevem directamente na consola; apenas lançam excepções ou devolvem valores, e o menu (Program.cs) faz o try/catch e mostra mensagens ao utilizador.
+3. *Um ficheiro por classe:* cada classe ou excepção fica no seu próprio ficheiro com o mesmo nome.
+4. *Git e commits:* fazer git pull antes de começar a trabalhar e git push ao terminar uma parte. Cada membro deve ter pelo menos 3 commits no seu módulo em pelo menos 2 semanas diferentes, usando o formato [M1] ..., [M2] ..., [M3] ..., [M4] ....
+5. *Respeito aos prazos:* entrega até 10 de Janeiro de 2027, às 23h59
