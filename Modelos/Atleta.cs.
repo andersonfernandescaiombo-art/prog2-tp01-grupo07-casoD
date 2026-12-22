@@ -1,0 +1,22 @@
+namespace LigaLusiadaAndebol.Modelos;
+
+public class Atleta : Pessoa
+{
+    public int NumeroCamisola { get; set; }
+    public string Posicao { get; set; }
+
+    public Atleta(string nome, int idade, int numeroCamisola, string posicao)
+        : base(nome, idade)
+    {
+        if (numeroCamisola < 1 || numeroCamisola > 99)
+            throw new ArgumentOutOfRangeException(nameof(numeroCamisola), "O numero da camisola deve estar entre 1 e 99.");
+
+        NumeroCamisola = numeroCamisola;
+        Posicao = posicao;
+    }
+
+    public override string Funcao()
+    {
+        return $"Atleta (#{NumeroCamisola})";
+    }
+}
