@@ -1,0 +1,20 @@
+namespace LigaLusiadaAndebol.Modelos;
+
+public class Arbitro : Pessoa
+{
+    public string Categoria { get; set; }
+
+    public Arbitro(string nome, int idade, string categoria)
+        : base(nome, idade)
+    {
+        if (categoria != "Regional" && categoria != "Nacional")
+            throw new ArgumentException("A categoria deve ser 'Regional' ou 'Nacional'.", nameof(categoria));
+
+        Categoria = categoria;
+    }
+
+    public override string Funcao()
+    {
+        return $"Arbitro ({Categoria})";
+    }
+}
